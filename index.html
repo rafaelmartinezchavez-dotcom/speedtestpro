@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeedTest Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <span>SpeedTest Pro</span>
+    </div>
+    <div class="header-info">
+        <span id="headerIp">🌐 Obteniendo IP...</span>
+        <span id="headerIsp">🏢 ISP desconocido</span>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- Server Info -->
+    <div class="server-info">
+        <div class="server-item">
+            <div class="dot" id="serverDot"></div>
+            <span>Servidor: <strong id="serverName">Cloudflare CDN</strong></span>
+        </div>
+        <div class="server-item">
+            <span>🌍 IP Pública: <strong id="publicIp">--</strong></span>
+        </div>
+        <div class="server-item">
+            <span>🏙️ Ubicación: <strong id="location">--</strong></span>
+        </div>
+        <div class="server-item">
+            <span>🏢 ISP: <strong id="ispName">--</strong></span>
+        </div>
+    </div>
+
+    <!-- Gauge -->
+    <div class="gauge-container">
+        <svg class="gauge-svg" viewBox="0 0 160 160">
+            <circle class="gauge-bg" cx="80" cy="80" r="70"
+                    stroke-dasharray="440" stroke-dashoffset="0"/>
+            <circle class="gauge-fill" id="gaugeFill" cx="80" cy="80" r="70"
+                    stroke="url(#gaugeGrad)"/>
+            <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00d4ff"/>
+                    <stop offset="100%" style="stop-color:#7b2ff7"/>
+                </linearGradient>
+            </defs>
+        </svg>
+        <div class="gauge-center">
+            <div class="gauge-value" id="gaugeValue">0</div>
+            <div class="gauge-unit">Mbps</div>
+            <div class="gauge-label" id="gaugeLabel">Listo</div>
+        </div>
+    </div>
+
+    <!-- Botón Iniciar -->
+    <button class="btn-start" id="btnStart" onclick="startTest()">
+        INICIAR
+    </button>
+
+    <p class="status-text" id="statusText">
+        Presiona INICIAR para comenzar la prueba
+    </p>
+
+    <!-- Resultados Descarga / Carga -->
+    <div class="results-row">
+
+        <div class="result-card download" id="dlCard">
+            <div class="result-icon-wrap">⬇️</div>
+            <div class="result-info">
+                <div class="result-type">Descarga</div>
+                <div class="result-speed" id="dlSpeed">--</div>
+                <div class="result-unit">Mbps</div>
+                <div class="progress-wrap">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="dlProgress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-card upload" id="ulCard">
+            <div class="result-icon-wrap">⬆️</div>
+            <div class="result-info">
+                <div class="result-type">Carga</div>
+                <div class="result-speed" id="ulSpeed">--</div>
+                <div class="result-unit">Mbps</div>
+                <div class="progress-wrap">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="ulProgress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Stats: Ping / Jitter / Calidad -->
+    <div class="stats-grid">
+
+        <div class="stat-card" id="pingCard" style="--card-color: #00ff88;">
+            <span class="stat-icon">🏓</span>
+            <div class="stat-value" id="pingValue">--</div>
+            <div class="stat-label">Ping</div>
+            <div class="stat-sub">ms</div>
+        </div>
+
+        <div class="stat-card" id="jitterCard" style="--card-color: #ffaa00;">
+            <span class="stat-icon">📊</span>
+            <div class="stat-value" id="jitterValue">--</div>
+            <div class="stat-label">Jitter</div>
+            <div class="stat-sub">ms</div>
+        </div>
+
+        <div class="stat-card" id="qualityCard" style="--card-color: #7b2ff7;">
+            <span class="stat-icon">⭐</span>
+            <div class="stat-value" id="qualityValue">--</div>
+            <div class="stat-label">Calidad</div>
+            <div class="stat-sub" id="qualitySub">-</div>
+        </div>
+
+    </div>
+
+    <!-- Historial -->
+    <div class="history-section" id="historySection" style="display:none;">
+        <div class="section-title">📋 Historial de pruebas</div>
+        <div class="history-list" id="historyList"></div>
+    </div>
+
+</div>
+
+<footer>
+    <p>
+        SpeedTest Pro · Powered by
+        <a href="https://cloudflare.com" target="_blank">Cloudflare</a> &amp;
+        <a href="https://ipapi.co" target="_blank">ipapi.co</a>
+        · APIs gratuitas
+    </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
